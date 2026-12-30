@@ -25,7 +25,7 @@ async def process_and_post():
             continue
 
         try:
-            post_text = await summarize_news(
+            post_text = summarize_news(
                 title=news["title"],
                 url=news["url"],
                 source=news["source"]
