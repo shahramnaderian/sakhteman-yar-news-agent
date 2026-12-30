@@ -1,36 +1,20 @@
-from openai import OpenAI
-from config import OPENAI_API_KEY
+def summarize_news(title: str, url: str, source: str) -> str:
+    """
+    ساخت پست تلگرامی بدون نیاز به هیچ API خارجی
+    (نسخه رایگان و ساده)
+    """
 
-client = OpenAI(api_key=OPENAI_API_KEY)
+    # پاک کردن عنوان از کاراکترهای اضافی
+    clean_title = title.strip()
 
+    # ساخت پست با قالب حرفه‌ای
+    post = f"""⚡ {clean_title}
 
-async def summarize_news(title: str, url: str, source: str) -> str:
-    """خلاصه‌سازی خبر به فارسی با عنوان جذاب"""
+📰 منبع: {source}
 
-    prompt = f"""
-تو یک نویسنده حرفه‌ای کانال تلگرام در حوزه ساختمان و تأسیسات برقی هستی.
+🔗 لینک خبر:
+{url}
 
-خبر زیر را به صورت یک پست تلگرامی حرفه‌ای و جذاب به زبان فارسی بنویس:
+#ساختمان #برق_ساختمان #تأسیسات_برقی #ساختمان_هوشمند #مقررات_ملی_ساختمان"""
 
-عنوان اصلی: {title}
-منبع: {source}
-لینک: {url}
-
-قوانین:
-- عنوان جذاب و کوتاه بنویس (با ایموجی مناسب)
-- خلاصه خبر در ۳ تا ۵ خط
-- لحن حرفه‌ای و مفید
-- در انتها منبع و لینک را ذکر کن
-- از هشتگ‌های مرتبط استفاده کن (#ساختمان #برق_ساختمان #تأسیسات)
-
-فقط متن پست را بنویس، هیچ توضیح اضافه‌ای نده.
-"""
-
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.7,
-        max_tokens=500
-    )
-
-    return response.choices[0].message.content.strip()
+    return post
