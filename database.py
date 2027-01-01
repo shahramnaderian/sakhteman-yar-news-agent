@@ -1,10 +1,9 @@
 import sqlite3
-from datetime import datetime
 
 
 class NewsDatabase:
     def __init__(self, db_path="posted_news.db"):
-        self.conn = sqlite3.connect(db_path)
+        self.conn = sqlite3.connect(db_path, check_same_thread=False)
         self.create_table()
 
     def create_table(self):
