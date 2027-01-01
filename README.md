@@ -12,26 +12,32 @@
 
 ## نصب و راه‌اندازی
 
-### ۱. کلون کردن پروژه
-```bash
-git clone https://github.com/shahramnaderian/sakhteman-yar-news-agent.git
-cd sakhteman-yar-news-agent
-```
+### ۱. دانلود پروژه
+از گیت‌هاب دانلود کنید یا کلون کنید.
 
 ### ۲. نصب وابستگی‌ها
+اگر در ایران هستید و خطا گرفتید، از این دستور استفاده کنید:
+
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
 ### ۳. تنظیم فایل محیطی
-فایل `.env.example` را کپی کنید و به `.env` تغییر نام دهید:
-```bash
-cp .env.example .env
-```
-سپس فقط این مقدار را پر کنید:
-- `TELEGRAM_BOT_TOKEN`: توکن ربات از @BotFather
+فایل `.env.example` را کپی کنید و به `.env` تغییر نام دهید، سپس توکن ربات را داخلش بنویسید:
 
-### ۴. اجرا
+```env
+TELEGRAM_BOT_TOKEN=توکن_ربات_شما
+TELEGRAM_CHANNEL=@SakhtemanYarNews
+```
+
+### ۴. تست فوری (مهم)
+برای ارسال یک پست تستی همین الان:
+
+```bash
+python main.py test
+```
+
+### ۵. اجرای دائمی
 ```bash
 python main.py
 ```
